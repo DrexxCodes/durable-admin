@@ -7,6 +7,7 @@ import { ModalComponents } from "@/features";
 import { GlobalState } from "@/Data/Context";
 import { Buttons, EmptyComponent } from "@/Utils";
 import { useNavigate } from "@/lib/router";
+import ChrisubWebhookInfo from "@/features/Biller/ChrisubWebhookInfo";
 
 const ManageBillers = () => {
 	let { setStateName, auth, permission, getBiller } = useContext(GlobalState);
@@ -180,6 +181,9 @@ const MakeBiller = ({ isOpen, back, datum }) => {
 			isOpen={isOpen}
 			toggle={back}>
 			<>
+				{datum?.billerId?.toLowerCase()?.includes("chrisub") && (
+					<ChrisubWebhookInfo />
+				)}
 				<div className="mb-4">
 					<label htmlFor="Name">Biller name</label>
 					<input

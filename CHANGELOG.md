@@ -1,5 +1,40 @@
 # Changelog
 
+## v2.0.4 - Users: manage-user sheet/drawer + filtered export
+
+### Manage user dialog -> sheet (mobile) / drawer (large screens)
+- New `components/ui/ResponsivePanel.jsx`: one panel, layout switched by CSS only (no JS breakpoint, no re-render on
+  resize). Below 992px it is a bottom sheet (grabber, drag down to close); from 992px it is a right-hand drawer.
+  Closes on Esc, backdrop click or the X; reuses the ref-counted `useBodyScrollLock`. Glass styling (`styles/admin.css`).
+  Reusable for any other dialog that should behave this way.
+- New `features/Users/ManageUserPanel.jsx`: user summary card (avatar, name, phone, balance, active/disabled badge) and
+  the actions grouped into View / Engage / Money / Account, with icons and a red Delete. Same actions and same
+  visibility rules as before (no Switch for admins, CG wallet only for reseller/standalone, Teetop activity links).
+- `features/Users/constants.js` now owns the action list. The 12-branch nested ternary in `AdminDetails` is replaced by a
+  small `onManageAction(key)` map. The panel is mounted before the sub-dialogs (bonus, credit, debit, disable, ...), so
+  they open on top of it and "back" returns to it.
+
+### Export users with filters
+- The old one-click "Download Excel" is now **Export users**, opening `features/Users/ExportUsersPanel.jsx`:
+  - Columns: Name, Email, Phone number (default) + Wallet ID, Balance, Registered on (optional).
+  - Balance: Any / Exactly / Above / Below / Between (strict > and <; Between is inclusive). Compared in kobo so 36.05 matches.
+  - Registered between two dates (inclusive, admin's local time). Account status: All / Active / Suspended.
+  - Format: Excel or CSV (UTF-8 BOM; hint about Excel dropping the leading 0 when opening a CSV directly).
+  - Live "N of M users match" count; Download is disabled until the filter is complete and at least one user and one
+    column are selected. Reset button.
+- New `features/Users/exportUtils.js` (pure `filterUsers`, `buildExport`, `downloadCsv`) and
+  `hooks/useUserExportData.js`. The user list is fetched only when the panel opens (same `getUsersForExport` call as
+  before), and only for the privilege of the page you are on.
+- **No backend change needed**: `/manage-users/all-users?nocgbalance` already returns `wallet.available`, `createdAt`
+  and `status`; filtering runs in the browser on that list.
+
+## v2.0.3 - Chrisub biller: webhook URL on the biller form
+
+- New `features/Biller/ChrisubWebhookInfo.jsx` (+ `constants.js`): opening the Chrisub biller (Biller Control -> edit)
+  now shows a read-only, copy-ready webhook URL (`<backend>/api/v1/transactions/manage-chrisub-webhook`), built from the
+  same base URL the admin already uses. Paste it into Chrisub's dashboard. Pairs with the `durable-backend` Chrisub
+  idempotency / webhook fix (see its CHANGELOG).
+
 ## v2.0.2 - Slider delete no longer strands a ghost row
 
 - `Data/Actions/NotificationAction.js` (`manageSlider`): when the API answers "Slider not found" (or an invalid slider id),

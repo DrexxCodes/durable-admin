@@ -14,12 +14,13 @@ const icon3 = "/assets/money.png";
 import { ClipLoader } from "react-spinners";
 import { HiThumbDown, HiThumbUp } from "react-icons/hi";
 import { MakeBonus } from "@/views/app/wallets/give-bonus";
-import { downloadExcel } from "react-export-table-to-excel";
 import { MainPaginate, MainRanger } from "@/features/Transactions";
 import { DataNetworkList } from "@/features/Products/airtime";
 import { CgBalanceComponent } from "@/features/Products/CgWallet";
 import { MakeWallet } from "@/views/app/wallets/manual";
 import Skeleton from "@/components/ui/Skeleton";
+import ManageUserPanel from "./ManageUserPanel";
+import ExportUsersPanel from "./ExportUsersPanel";
 
 const Users = () => {
 	return <div>Users</div>;
@@ -477,7 +478,6 @@ export const AdminDetails = ({ privilege, nopag }) => {
 		auth,
 		nairaSign,
 		manageUserActiveness,
-		getUsersForExport,
 		getAllUserTransactionAmount,
 		customercare,
 		permission,
@@ -686,7 +686,7 @@ export const AdminDetails = ({ privilege, nopag }) => {
 		customercare?.isUpdated,
 	]);
 	let [range, setRange] = useState(10),
-		[down, setDown] = useState(false);
+		[isExport, setIsExport] = useState(false);
 
 	const [itemOffset, setItemOffset] = useState(0);
 	const endOffset = itemOffset + range;
@@ -700,105 +700,22 @@ export const AdminDetails = ({ privilege, nopag }) => {
 		setItemOffset(newOffset);
 	};
 
-	let actionArr = [
-		{
-			name: "Profile",
-			type: "link",
-			link: `/users/profile`,
-		},
-		{
-			name: "wallet history",
-			type: "link",
-			link: `/users/wallet`,
-		},
-		{
-			name: "purchase history",
-			type: "link",
-			link: `/users/purchase`,
-		},
-		{
-			name: "notification",
-			type: "button",
-			link: `notification`,
-		},
-		{
-			name: "give bonus",
-			type: "button",
-			link: `bonus`,
-		},
-		{ name: "disable user", type: "button", link: `disable` },
-		{ name: "credit user", type: "button", link: `credit` },
-		{ name: "debit user", type: "button", link: `debit` },
-		{
-			name: "Credit CG Wallet",
-			type: "button",
-			link: `cgwallet`,
-		},
-		{
-			name: "Debit CG Wallet",
-			type: "button",
-			link: `cgwalletdebit`,
-		},
-		{ name: "switch privilege", type: "button", link: `switch` },
-		{ name: "delete user", type: "button", link: `delete` },
-	];
-
-	if (["Teetop Digital"]?.includes(process.env.REACT_APP_NAME)) {
-		actionArr = [
-			...actionArr,
-			{
-				name: "wallet activity history",
-				type: "link2",
-				link: `/users/wallet/admin`,
+	// Dialog actions chosen in the manage-user panel; route actions are handled inside the panel.
+	const onManageAction = key =>
+		({
+			notification: () => setIsUser(mainUser?._id),
+			bonus: () => setIsBonus(mainUser),
+			disable: () => setIsDisable(mainUser),
+			cgwallet: () => setIsCgWallet(mainUser),
+			cgwalletdebit: () => {
+				setIsCgWallet(mainUser);
+				setDebit(mainUser);
 			},
-			{
-				name: "transaction activity history",
-				type: "link2",
-				link: `/users/purchase/admin`,
-			},
-		];
-	}
-
-	// The user list is loaded only now (not at login): just this privilege, nothing is stored.
-	let handleDownloadExcel = async () => {
-		if (down) return;
-		setDown(true);
-		try {
-			const list = await getUsersForExport(privilege);
-			if (!list) return;
-			const dataset = list
-				.filter(item => item?.privilege === privilege)
-				.map((item, i) => ({
-					index: i + 1,
-					firstName: item?.firstName,
-					lastName: item?.lastName,
-					email: item?.email,
-					telephone: item?.telephone,
-					wallet_id: item?.wallet?.wallet_id,
-					createdAt: moment(item?.createdAt).format("Do MMMM, YYYY. hh:mm A"),
-				}));
-			downloadExcel({
-				fileName: `${process.env.REACT_APP_NAME} User Data ${moment().format(
-					"DDMMYYYYHHmmA"
-				)}`,
-				sheet: "User Data",
-				tablePayload: {
-					header: [
-						"S/N",
-						"Firstname",
-						"Lastname",
-						"Email",
-						"Telephone",
-						"Wallet ID",
-						"Registered on",
-					],
-					body: dataset,
-				},
-			});
-		} finally {
-			setDown(false);
-		}
-	};
+			credit: () => setIsCredit(mainUser),
+			debit: () => setIsDebit(mainUser),
+			delete: () => setIsDeleted(mainUser),
+			switch: () => setIsSwitch(mainUser),
+		})[key]?.();
 
 	return (
 		<>
@@ -820,9 +737,8 @@ export const AdminDetails = ({ privilege, nopag }) => {
 							<>
 								<div className="d-flex justify-content-end align-items-center w-100">
 									<Buttons
-										loading={down}
-										onClick={handleDownloadExcel}
-										title="download excel"
+										onClick={() => setIsExport(true)}
+										title="export users"
 										css="btn-primary1 text-capitalize py-2 py-md-3 px-3 pm-md-5"
 										width="btn"
 									/>
@@ -975,6 +891,19 @@ export const AdminDetails = ({ privilege, nopag }) => {
 					</>
 				</>
 			</div>
+			{isOpen && mainUser && (
+				<ManageUserPanel
+					user={mainUser}
+					onClose={toggle}
+					onAction={onManageAction}
+				/>
+			)}
+			{isExport && (
+				<ExportUsersPanel
+					privilege={privilege}
+					onClose={() => setIsExport(false)}
+				/>
+			)}
 			<AddNotification isOpen={isUser} back={toggleNotify} />
 			<MakeBonus isOpen={isBonus} back={toggleBonus} user={isBonus?._id} />
 			<MakeWallet
@@ -1022,88 +951,6 @@ export const AdminDetails = ({ privilege, nopag }) => {
 				setDebit={setDebit}
 				amount={isCgWallet?.wallet}
 			/>
-			<ModalComponents
-				title={`Manage ${mainUser?.isAdmin ? "Admin" : "User"}`}
-				isOpen={isOpen}
-				back={toggle}>
-				<div className="row mx-0 g-4 g-md-5">
-					{actionArr
-						?.filter(item =>
-							mainUser?.isAdmin ? item?.link !== "switch" : item
-						)
-						?.filter(item =>
-							!mainUser?.isAdmin ? item?.type !== "link2" : item
-						)
-						?.filter(item =>
-							!["reseller", "standalone"]?.includes(mainUser?.privilege)
-								? item?.link !== "cgwallet" && item?.link !== "cgwalletdebit"
-								: item
-						)
-						?.map((a, i) => (
-							<div className="col-6 px-3" key={i}>
-								<button
-									onClick={
-										a?.type === "button"
-											? a?.link === "notification"
-												? () => {
-														setIsUser(mainUser?._id);
-												  }
-												: a?.link === "bonus"
-												? () => {
-														setIsBonus(mainUser);
-												  }
-												: a?.link === "disable"
-												? () => {
-														setIsDisable(mainUser);
-												  }
-												: a?.link === "cgwallet"
-												? () => {
-														setIsCgWallet(mainUser);
-												  }
-												: a?.link === "cgwalletdebit"
-												? () => {
-														setIsCgWallet(mainUser);
-														setDebit(mainUser);
-												  }
-												: a?.link === "credit"
-												? () => {
-														setIsCredit(mainUser);
-												  }
-												: a?.link === "debit"
-												? () => {
-														setIsDebit(mainUser);
-												  }
-												: a?.link === "delete"
-												? () => {
-														setIsDeleted(mainUser);
-												  }
-												: a?.link === "switch"
-												? () => {
-														setIsSwitch(mainUser);
-												  }
-												: null
-											: a?.type === "link2"
-											? () =>
-													navigate(a?.link, {
-														state: mainUser,
-													})
-											: () =>
-													navigate(
-														`${a?.link}/${mainUser?._id}?name=${mainUser?.firstName}_${mainUser?.lastName}`,
-														{
-															state: mainUser,
-														}
-													)
-									}
-									className="btn btn-outline-primary1 text-capitalize w-100 py-3">
-									{a?.link === "disable"
-										? `${mainUser?.status ? "Disable" : "Activate"} user`
-										: a?.name}
-								</button>
-							</div>
-						))}
-				</div>
-			</ModalComponents>
 		</>
 	);
 };
