@@ -322,6 +322,7 @@ const DataProvider = ({
 		pearstelecom,
 		sirpdata,
 		fordlink,
+		chrisub,
 		edivatelecomm,
 	} = useSelector(
 		// Shallow copy + shallowEqual: same slices, but not the raw root state (react-redux
@@ -678,6 +679,7 @@ const DataProvider = ({
 		pearstelecom,
 		sirpdata,
 		fordlink,
+		chrisub,
 		edivatelecomm,
 	};
 

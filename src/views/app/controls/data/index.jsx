@@ -117,6 +117,7 @@ const Data = () => {
 			getBillerData("bello-ventures");
 			// getBillerData("sirpdata");
 			getBillerData("fordlink");
+			getBillerData("chrisub");
 		}
 		if (
 			[
@@ -794,6 +795,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 								"geodnatechsub",
 								"bello-ventures",
 								"fordlink",
+								"chrisub",
 							]?.includes(others?.biller?.billerId)
 								? others?.data?.plan
 								: [
@@ -828,6 +830,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 				"geodnatechsub",
 				"bello-ventures",
 				"fordlink",
+				"chrisub",
 			]?.includes(others?.biller?.billerId)
 				? others?.data?.plan
 				: [
@@ -1002,6 +1005,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 											"geodnatechsub",
 											"bello-ventures",
 											"fordlink",
+											"chrisub",
 										]?.includes(others?.biller?.billerId)
 											? others?.data?.plan
 											: [
@@ -1264,6 +1268,7 @@ const BillerCategorySelection = ({ isOpen, back, setData, setOthers }) => {
 					"bello-ventures",
 					"sirpdata",
 					"fordlink",
+					"chrisub",
 					"mercyfound",
 				]?.includes(billerName?.toLowerCase())
 			) {
@@ -1594,6 +1599,7 @@ export const BillerSelectPlan = ({
 					"geodnatechsub",
 					"bello-ventures",
 					"fordlink",
+					"chrisub",
 			  ]?.includes(selectedBiller?.billerId?.toLowerCase()) ? (
 				<>
 					{dataList?.map((item, i) => (

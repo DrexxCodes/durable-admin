@@ -60,6 +60,7 @@ import {
 	PearstelecomReducer,
 	SirpdataReducer,
 	fordlinkReducer,
+	chrisubReducer,
 	MercyfoundReducer,
 	EdivatelecommReducer,
 } from "@/Data/Reducer/ProviderReducer";
@@ -185,5 +186,6 @@ export default combineReducers({
 	wapay: WapayReducer,
 	sirpdata: SirpdataReducer,
 	fordlink: fordlinkReducer,
+	chrisub: chrisubReducer,
 	edivatelecomm: EdivatelecommReducer,
 });

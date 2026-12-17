@@ -55,6 +55,7 @@ const Inventory = () => {
 			pearstelecom,
 			sirpdata,
 			fordlink,
+			chrisub,
 			mercyfound,
 			edivatelecomm,
 		} = useContext(GlobalState),
@@ -233,6 +234,7 @@ const Inventory = () => {
 		if (["Durable Telecommunications"]?.includes(process.env.REACT_APP_NAME)) {
 			getProviderBalance("bello-ventures");
 			getProviderBalance("fordlink");
+			getProviderBalance("chrisub");
 			// getProviderBalance("sirpdata");
 		}
 		if (
@@ -696,6 +698,42 @@ const Inventory = () => {
 								</div>
 							</div>
 						</>
+					)}
+					{["Durable Telecommunications"]?.includes(
+						process.env.REACT_APP_NAME
+					) && (
+						<div className="col-12 col-md-4 p-3 text-center myCursor rounded10 miniHeight">
+							<div
+								style={{
+									background: "var(--brand-soft)",
+								}}
+								className="rounded10 h-100 py-3 py-md-4">
+								<img
+									src={image2}
+									alt="Inventory"
+									className="mx-auto img-fluid mb-3"
+								/>
+								<h3>
+									<strong className="text-uppercase text2 text2New Lexend">
+										{biller?.data?.find(it => it?.billerId === "chrisub")
+											?.name || "Chrisub"}
+									</strong>
+								</h3>
+								<div>
+									<p className="text-capitalize text2 text2New d-flex justify-content-between align-items-center px-3">
+										<span>Balance: </span>
+										<span className="fontInherit Lexend">
+											{nairaSign}{" "}
+											{chrisub?.data?.wallet_balance
+												? numberWithCommas(
+														Number(chrisub?.data?.wallet_balance)?.toFixed(2)
+												  )
+												: 0}
+										</span>{" "}
+									</p>
+								</div>
+							</div>
+						</div>
 					)}
 					{["Durable Telecommunications"]?.includes(
 						process.env.REACT_APP_NAME

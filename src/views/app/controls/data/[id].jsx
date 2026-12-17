@@ -143,6 +143,7 @@ const DataPlanPriceList = () => {
 			getBillerData("bello-ventures");
 			// getBillerData("sirpdata");
 			getBillerData("fordlink");
+			getBillerData("chrisub");
 		}
 		if (
 			[
@@ -574,6 +575,7 @@ const MakeDataBundle = ({ isOpen, back, datum, others, toggle }) => {
 											"geodnatechsub",
 											"bello-ventures",
 											"fordlink",
+											"chrisub",
 										]?.includes(others?.biller?.billerId)
 											? others?.data?.plan
 											: others?.data?.size
@@ -773,6 +775,7 @@ const BillerCategorySelection = ({ isOpen, back, setData, setOthers }) => {
 					"bello-ventures",
 					"sirpdata",
 					"fordlink",
+					"chrisub",
 					"mercyfound",
 				]?.includes(billerName?.toLowerCase())
 			) {

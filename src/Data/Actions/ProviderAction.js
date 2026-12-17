@@ -124,6 +124,8 @@ import {
 	GET_BILLER_SIRPDATA,
 	GET_FORDLINK,
 	GET_BILLER_FORDLINK,
+	GET_CHRISUB,
+	GET_BILLER_CHRISUB,
 	GET_MERCYFOUND,
 	GET_BILLER_MERCYFOUND,
 	GET_EDIVATELECOMM,
@@ -221,6 +223,8 @@ export const getProviderBalance = provider => async dispatch => {
 					? GET_BELLOVENTURES
 					: provider === "fordlink"
 					? GET_FORDLINK
+					: provider === "chrisub"
+					? GET_CHRISUB
 					: provider === "frankeyconnect"
 					? GET_FRANKEYCONNECT
 					: provider === "legitdataway"
@@ -579,6 +583,8 @@ export const getBillerData = data => async dispatch => {
 					? GET_BILLER_BELLOVENTURES
 					: data === "fordlink"
 					? GET_BILLER_FORDLINK
+					: data === "chrisub"
+					? GET_BILLER_CHRISUB
 					: data === "frankeyconnect"
 					? GET_BILLER_FRANKEYCONNECT
 					: data === "legitdataway"
