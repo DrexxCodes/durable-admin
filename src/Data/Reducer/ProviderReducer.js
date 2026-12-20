@@ -101,6 +101,8 @@ import {
 	GET_BILLER_FORDLINK,
 	GET_CHRISUB,
 	GET_BILLER_CHRISUB,
+	GET_FIREDATA,
+	GET_BILLER_FIREDATA,
 	GET_MERCYFOUND,
 	GET_BILLER_MERCYFOUND,
 	GET_EDIVATELECOMM,
@@ -588,6 +590,22 @@ export const chrisubReducer = (state = initialStateDS, action) => {
 	}
 };
 
+export const firedataReducer = (state = initialStateDS, action) => {
+	let { type, payload } = action;
+	let data = payload?.data ? payload?.data : payload;
+
+	switch (type) {
+		case GET_FIREDATA:
+			return {
+				data,
+			};
+		case LOGOUT:
+			return initialStateDS;
+		default:
+			return state;
+	}
+};
+
 export const fordlinkReducer = (state = initialStateDS, action) => {
 	let { type, payload } = action;
 	let data = payload?.data ? payload?.data : payload;
@@ -797,6 +815,7 @@ const initialState4 = {
 	belloventures: null,
 	fordlink: null,
 	chrisub: null,
+	firedata: null,
 	frankeyconnect: null,
 	legitdataway: null,
 	salompay: null,
@@ -954,6 +973,12 @@ export const BillerReducer = (state = initialState4, action) => {
 				...state,
 				isLoading: false,
 				chrisub: data || null,
+			};
+		case GET_BILLER_FIREDATA:
+			return {
+				...state,
+				isLoading: false,
+				firedata: data || null,
 			};
 		case GET_BILLER_FRANKEYCONNECT:
 			return {

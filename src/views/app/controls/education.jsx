@@ -163,9 +163,7 @@ const EducationBundleDetails = ({ setEducation }) => {
 					{["Teetop Digitals", "TEETOP DIGITALS"]?.includes(
 						process.env.REACT_APP_NAME
 					) && <div className="col textTrunc Lexend">Standalone Price</div>}
-					{["Kemtech Enterprises"]?.includes(process.env.REACT_APP_NAME) && (
-						<div className="col textTrunc Lexend">API Price</div>
-					)}
+					<div className="col textTrunc Lexend">Reseller / API Price</div>
 					<div className="col textTrunc Lexend">Topuser Price</div>
 					<div className="col textTrunc Lexend">category</div>
 					<div className="col textTrunc Lexend">status</div>
@@ -216,16 +214,12 @@ const EducationBundleDetails = ({ setEducation }) => {
 											: 0}
 									</div>
 								)}
-								{["Kemtech Enterprises"]?.includes(
-									process.env.REACT_APP_NAME
-								) && (
-									<div className="col textTrunc my-auto">
-										{nairaSign}
-										{item?.apiPrice
-											? numberWithCommas(Number(item?.apiPrice).toFixed(2))
-											: 0}
-									</div>
-								)}
+								<div className="col textTrunc my-auto">
+									{nairaSign}
+									{item?.apiPrice
+										? numberWithCommas(Number(item?.apiPrice).toFixed(2))
+										: 0}
+								</div>
 								<div className="col textTrunc my-auto">
 									{nairaSign}
 									{item?.topuserPrice
@@ -410,7 +404,7 @@ const MakeEducationBundle = ({ isOpen, back, datum }) => {
 							/>
 						</div>
 						<div className="mb-4">
-							<label htmlFor="value">Reseller price</label>
+							<label htmlFor="value">Reseller price (old, used only if the API price is empty)</label>
 							<input
 								type={"number"}
 								placeholder="200"
@@ -433,18 +427,16 @@ const MakeEducationBundle = ({ isOpen, back, datum }) => {
 								/>
 							</div>
 						)}
-						{["Kemtech Enterprises"]?.includes(process.env.REACT_APP_NAME) && (
-							<div className="mb-4">
-								<label htmlFor="value">API price</label>
-								<input
-									type={"number"}
-									placeholder="200"
-									className="form-control py-3"
-									value={state?.apiPrice}
-									onChange={textChange("apiPrice")}
-								/>
-							</div>
-						)}
+						<div className="mb-4">
+							<label htmlFor="value">Reseller / API price</label>
+							<input
+								type={"number"}
+								placeholder="200"
+								className="form-control py-3"
+								value={state?.apiPrice}
+								onChange={textChange("apiPrice")}
+							/>
+						</div>
 						<div className="mb-4">
 							<label htmlFor="value">Topuser price</label>
 							<input

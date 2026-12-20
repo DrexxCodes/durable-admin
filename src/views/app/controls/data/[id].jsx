@@ -144,6 +144,7 @@ const DataPlanPriceList = () => {
 			// getBillerData("sirpdata");
 			getBillerData("fordlink");
 			getBillerData("chrisub");
+			getBillerData("firedata");
 		}
 		if (
 			[
@@ -306,9 +307,7 @@ const DataPlanPriceList = () => {
 						{["Teetop Digital", "TEETOP DIGITAL"]?.includes(
 							process.env.REACT_APP_NAME
 						) && <div className="col textTrunc Lexend">standalone</div>}
-						{["Kemtech Enterprises"]?.includes(process.env.REACT_APP_NAME) && (
-							<div className="col textTrunc Lexend">API</div>
-						)}
+						<div className="col textTrunc Lexend">reseller API</div>
 						<div className="col textTrunc Lexend">action </div>
 					</div>
 					{state?.billerList?.map((item, i) => (
@@ -354,16 +353,12 @@ const DataPlanPriceList = () => {
 												: null}
 										</div>
 									)}
-									{["Kemtech Enterprises"]?.includes(
-										process.env.REACT_APP_NAME
-									) && (
-										<div className="col textTrunc my-auto">
-											{list?.apiPrice ? nairaSign : null}
-											{list?.apiPrice
-												? numberWithCommas(Number(list?.apiPrice).toFixed(2))
-												: null}
-										</div>
-									)}
+									<div className="col textTrunc my-auto">
+										{list?.apiPrice ? nairaSign : null}
+										{list?.apiPrice
+											? numberWithCommas(Number(list?.apiPrice).toFixed(2))
+											: null}
+									</div>
 									<div className="col textTrunc my-auto">
 										<div className="btn-group my-1 my-md-0">
 											<button
@@ -576,6 +571,7 @@ const MakeDataBundle = ({ isOpen, back, datum, others, toggle }) => {
 											"bello-ventures",
 											"fordlink",
 											"chrisub",
+											"firedata",
 										]?.includes(others?.biller?.billerId)
 											? others?.data?.plan
 											: others?.data?.size
@@ -626,7 +622,7 @@ const MakeDataBundle = ({ isOpen, back, datum, others, toggle }) => {
 								/>
 							</div>
 							<div className="mb-4">
-								<label htmlFor="value">Reseller price</label>
+								<label htmlFor="value">Reseller price (old, used only if the API price is empty)</label>
 								<input
 									type={"number"}
 									placeholder="200"
@@ -659,20 +655,16 @@ const MakeDataBundle = ({ isOpen, back, datum, others, toggle }) => {
 									/>
 								</div>
 							)}
-							{["Kemtech Enterprises"]?.includes(
-								process.env.REACT_APP_NAME
-							) && (
-								<div className="mb-4">
-									<label htmlFor="value">API price</label>
-									<input
-										type={"number"}
-										placeholder="200"
-										className="form-control py-3"
-										value={state?.apiPrice}
-										onChange={textChange("apiPrice")}
-									/>
-								</div>
-							)}
+							<div className="mb-4">
+								<label htmlFor="value">Reseller / API price</label>
+								<input
+									type={"number"}
+									placeholder="200"
+									className="form-control py-3"
+									value={state?.apiPrice}
+									onChange={textChange("apiPrice")}
+								/>
+							</div>
 							{[
 								"chosen",
 								"smeplug",
@@ -776,6 +768,7 @@ const BillerCategorySelection = ({ isOpen, back, setData, setOthers }) => {
 					"sirpdata",
 					"fordlink",
 					"chrisub",
+					"firedata",
 					"mercyfound",
 				]?.includes(billerName?.toLowerCase())
 			) {

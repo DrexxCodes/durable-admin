@@ -1,5 +1,20 @@
 # Changelog
 
+## FireData biller support (admin)
+
+- Biller Control: FireData setup hint (username in "Auth email", password in "Auth password", or a ready token in the API key field) and the FireData webhook URL to copy into FireData's dashboard. The "Second API key" is the webhook secret and is part of the URL.
+- Data Control (`controls/data/index.jsx`, `[id].jsx`): FireData plans load and can be picked like the other billers' plans.
+- Inventory: FireData wallet balance card.
+- Provider state (`Data/Actions`, `Data/Reducer`, `Data/Context.js`): `GET_FIREDATA` / `GET_BILLER_FIREDATA`, `firedataReducer`, `firedata` slice.
+- New `features/Biller/FiredataInfo.jsx`.
+
+## Data and education: reseller / API price is now editable for everyone
+
+- The API price input, column header and cell on the data plans list, the data plan page and the education page were only shown
+  when `REACT_APP_NAME` was "Kemtech Enterprises", so the superadmin could not set an API price. They are now always shown and
+  labelled **Reseller / API price**: this is the price resellers pay in the app and through the API.
+- The older **Reseller price** field stays and is labelled as the fallback used only when the API price is empty.
+
 ## v2.0.4 - Users: manage-user sheet/drawer + filtered export
 
 ### Manage user dialog -> sheet (mobile) / drawer (large screens)

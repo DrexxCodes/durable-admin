@@ -118,6 +118,7 @@ const Data = () => {
 			// getBillerData("sirpdata");
 			getBillerData("fordlink");
 			getBillerData("chrisub");
+			getBillerData("firedata");
 		}
 		if (
 			[
@@ -433,9 +434,7 @@ const DataBundleDetails = ({ setData }) => {
 					{["Teetop Digital", "TEETOP DIGITAL"]?.includes(
 						process.env.REACT_APP_NAME
 					) && <div className="col textTrunc Lexend">standalone</div>}
-					{["Kemtech Enterprises"]?.includes(process.env.REACT_APP_NAME) && (
-						<div className="col textTrunc Lexend">API</div>
-					)}
+					<div className="col textTrunc Lexend">reseller API</div>
 					<div className="col textTrunc Lexend">validity</div>
 					<div className="col textTrunc Lexend">allowance</div>
 					<div className="col textTrunc Lexend">status</div>
@@ -523,19 +522,15 @@ const DataBundleDetails = ({ setData }) => {
 										</span>
 									</div>
 								)}
-								{["Kemtech Enterprises"]?.includes(
-									process.env.REACT_APP_NAME
-								) && (
-									<div className="col textTrunc my-auto d-flex fontReduceMini myCursor align-items-center justify-content-between py-1 py-md-0">
-										<span className="fontReduce d-md-none Lexend">API:</span>
-										<span>
-											{item?.apiPrice ? nairaSign : null}
-											{item?.apiPrice
-												? numberWithCommas(Number(item?.apiPrice).toFixed(2))
-												: null}
-										</span>
-									</div>
-								)}
+								<div className="col textTrunc my-auto d-flex fontReduceMini myCursor align-items-center justify-content-between py-1 py-md-0">
+									<span className="fontReduce d-md-none Lexend">API:</span>
+									<span>
+										{item?.apiPrice ? nairaSign : null}
+										{item?.apiPrice
+											? numberWithCommas(Number(item?.apiPrice).toFixed(2))
+											: null}
+									</span>
+								</div>
 								<div className="col textTrunc my-auto d-flex fontReduceMini myCursor align-items-center justify-content-between py-1 py-md-0">
 									<span className="fontReduce d-md-none Lexend">Validity:</span>
 									{item?.validity}
@@ -796,6 +791,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 								"bello-ventures",
 								"fordlink",
 								"chrisub",
+								"firedata",
 							]?.includes(others?.biller?.billerId)
 								? others?.data?.plan
 								: [
@@ -831,6 +827,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 				"bello-ventures",
 				"fordlink",
 				"chrisub",
+				"firedata",
 			]?.includes(others?.biller?.billerId)
 				? others?.data?.plan
 				: [
@@ -1006,6 +1003,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 											"bello-ventures",
 											"fordlink",
 											"chrisub",
+											"firedata",
 										]?.includes(others?.biller?.billerId)
 											? others?.data?.plan
 											: [
@@ -1101,7 +1099,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 									/>
 								</div>
 								<div className="mb-4">
-									<label htmlFor="value">Reseller price</label>
+									<label htmlFor="value">Reseller price (old, used only if the API price is empty)</label>
 									<input
 										type={"number"}
 										placeholder="200"
@@ -1134,20 +1132,16 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 										/>
 									</div>
 								)}
-								{["Kemtech Enterprises"]?.includes(
-									process.env.REACT_APP_NAME
-								) && (
-									<div className="mb-4">
-										<label htmlFor="value">API price</label>
-										<input
-											type={"number"}
-											placeholder="200"
-											className="form-control py-3"
-											value={state?.apiPrice}
-											onChange={textChange("apiPrice")}
-										/>
-									</div>
-								)}
+								<div className="mb-4">
+									<label htmlFor="value">Reseller / API price</label>
+									<input
+										type={"number"}
+										placeholder="200"
+										className="form-control py-3"
+										value={state?.apiPrice}
+										onChange={textChange("apiPrice")}
+									/>
+								</div>
 							</>
 						)}
 						{[
@@ -1269,6 +1263,7 @@ const BillerCategorySelection = ({ isOpen, back, setData, setOthers }) => {
 					"sirpdata",
 					"fordlink",
 					"chrisub",
+					"firedata",
 					"mercyfound",
 				]?.includes(billerName?.toLowerCase())
 			) {
@@ -1600,6 +1595,7 @@ export const BillerSelectPlan = ({
 					"bello-ventures",
 					"fordlink",
 					"chrisub",
+					"firedata",
 			  ]?.includes(selectedBiller?.billerId?.toLowerCase()) ? (
 				<>
 					{dataList?.map((item, i) => (

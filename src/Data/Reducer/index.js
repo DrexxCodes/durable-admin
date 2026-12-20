@@ -61,6 +61,7 @@ import {
 	SirpdataReducer,
 	fordlinkReducer,
 	chrisubReducer,
+	firedataReducer,
 	MercyfoundReducer,
 	EdivatelecommReducer,
 } from "@/Data/Reducer/ProviderReducer";
@@ -187,5 +188,6 @@ export default combineReducers({
 	sirpdata: SirpdataReducer,
 	fordlink: fordlinkReducer,
 	chrisub: chrisubReducer,
+	firedata: firedataReducer,
 	edivatelecomm: EdivatelecommReducer,
 });
