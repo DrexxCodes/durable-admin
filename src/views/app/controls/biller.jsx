@@ -9,6 +9,7 @@ import { Buttons, EmptyComponent } from "@/Utils";
 import { useNavigate } from "@/lib/router";
 import ChrisubWebhookInfo from "@/features/Biller/ChrisubWebhookInfo";
 import FiredataInfo from "@/features/Biller/FiredataInfo";
+import GsubzInfo from "@/features/Gsubz/GsubzInfo";
 
 const ManageBillers = () => {
 	let { setStateName, auth, permission, getBiller } = useContext(GlobalState);
@@ -186,6 +187,7 @@ const MakeBiller = ({ isOpen, back, datum }) => {
 					<ChrisubWebhookInfo />
 				)}
 				{datum?.billerId?.toLowerCase()?.includes("firedata") && <FiredataInfo secret={data?.secondApiKey} />}
+				{datum?.billerId?.toLowerCase()?.includes("gsubz") && <GsubzInfo />}
 				<div className="mb-4">
 					<label htmlFor="Name">Biller name</label>
 					<input

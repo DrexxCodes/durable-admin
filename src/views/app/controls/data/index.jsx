@@ -119,6 +119,7 @@ const Data = () => {
 			getBillerData("fordlink");
 			getBillerData("chrisub");
 			getBillerData("firedata");
+			getBillerData("gsubz");
 		}
 		if (
 			[
@@ -792,6 +793,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 								"fordlink",
 								"chrisub",
 								"firedata",
+								"gsubz",
 							]?.includes(others?.biller?.billerId)
 								? others?.data?.plan
 								: [
@@ -828,6 +830,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 				"fordlink",
 				"chrisub",
 				"firedata",
+				"gsubz",
 			]?.includes(others?.biller?.billerId)
 				? others?.data?.plan
 				: [
@@ -1004,6 +1007,7 @@ const MakeDataBundle = ({ isOpen, back, datum, toggle, others }) => {
 											"fordlink",
 											"chrisub",
 											"firedata",
+											"gsubz",
 										]?.includes(others?.biller?.billerId)
 											? others?.data?.plan
 											: [
@@ -1264,6 +1268,7 @@ const BillerCategorySelection = ({ isOpen, back, setData, setOthers }) => {
 					"fordlink",
 					"chrisub",
 					"firedata",
+					"gsubz",
 					"mercyfound",
 				]?.includes(billerName?.toLowerCase())
 			) {
@@ -1596,6 +1601,7 @@ export const BillerSelectPlan = ({
 					"fordlink",
 					"chrisub",
 					"firedata",
+					"gsubz",
 			  ]?.includes(selectedBiller?.billerId?.toLowerCase()) ? (
 				<>
 					{dataList?.map((item, i) => (
@@ -1611,7 +1617,7 @@ export const BillerSelectPlan = ({
 							<p className="d-flex justify-content-between">
 								<span className="text-capitalize">Plan: </span>
 								<span className="Lexend fw-bold">
-									{item?.plan || item?.size}
+									{item?.label || item?.plan || item?.size}
 								</span>
 							</p>
 							<p className="d-flex justify-content-between">

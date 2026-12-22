@@ -145,6 +145,7 @@ const DataPlanPriceList = () => {
 			getBillerData("fordlink");
 			getBillerData("chrisub");
 			getBillerData("firedata");
+			getBillerData("gsubz");
 		}
 		if (
 			[
@@ -572,6 +573,7 @@ const MakeDataBundle = ({ isOpen, back, datum, others, toggle }) => {
 											"fordlink",
 											"chrisub",
 											"firedata",
+											"gsubz",
 										]?.includes(others?.biller?.billerId)
 											? others?.data?.plan
 											: others?.data?.size
@@ -769,6 +771,7 @@ const BillerCategorySelection = ({ isOpen, back, setData, setOthers }) => {
 					"fordlink",
 					"chrisub",
 					"firedata",
+					"gsubz",
 					"mercyfound",
 				]?.includes(billerName?.toLowerCase())
 			) {

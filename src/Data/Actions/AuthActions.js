@@ -87,6 +87,11 @@ export const loadUser = () => async dispatch => {
 	try {
 		let res = await axios.get(`/api/v1/user`);
 		if (res?.data?.data?.isAdmin) {
+			// The server replaces a nearly expired token and at once rejects the old one for writes.
+			if (res.data.token) {
+				localStorage.setItem(TOKEN, res.data.token);
+				SetAuthToken(res.data.token);
+			}
 			dispatch({
 				type: GET_USER,
 				payload: res.data,

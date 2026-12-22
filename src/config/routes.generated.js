@@ -34,6 +34,7 @@ export const appRoutes = {
   "controls/manage-cgwallet-history/[id]": load(() => import("@/views/app/controls/manage-cgwallet-history/[id]")),
   "controls/manage-cgwallet/[id]": load(() => import("@/views/app/controls/manage-cgwallet/[id]")),
   "controls/manage-products": load(() => import("@/views/app/controls/manage-products")),
+  "controls/social-media": load(() => import("@/views/app/controls/social-media")),
   "controls/network": load(() => import("@/views/app/controls/network")),
   "converter": load(() => import("@/views/app/converter")),
   "dashboard": load(() => import("@/views/app/dashboard")),

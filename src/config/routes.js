@@ -25,7 +25,7 @@ const escapeWallet = [
 ];
 const escapeControl = [
   "electricity", "education", "broadcasts", "cables", "bonus", "data", "category", "biller",
-  "network", "manage-products", "manage-cgwallet", "manage-cgwallet-history", "blacklist",
+  "network", "manage-products", "social-media", "manage-cgwallet", "manage-cgwallet-history", "blacklist",
 ];
 
 /**

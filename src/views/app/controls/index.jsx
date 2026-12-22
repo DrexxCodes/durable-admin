@@ -7,6 +7,7 @@ const Controls = () => {
 	let {
 		setStateName,
 		//  getBillerData
+		auth,
 	} = useContext(GlobalState);
 	useEffect(() => {
 		setStateName("Controls");
@@ -192,6 +193,14 @@ const Controls = () => {
 				show: ["Teetop Digital", "Kemtech Enterprises"]?.includes(
 					process.env.REACT_APP_NAME
 				),
+			},
+			{
+				name: "social media services",
+				type: "link",
+				link: `/${params?.page}/social-media`,
+				color: "var(--tile)",
+				textColor: "white",
+				show: auth?.user?.privilege === "superadmin",
 			},
 			{
 				name: "manage blacklist",

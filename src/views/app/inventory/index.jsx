@@ -4,6 +4,7 @@ const image1 = "/assets/other-06.png";
 const image2 = "/assets/other-05.png";
 const image4 = "/assets/other-07.png";
 import { GlobalState } from "@/Data/Context";
+import GsubzBalance from "@/features/Gsubz/GsubzBalance";
 import { useNavigate, useParams } from "@/lib/router";
 import { ModalComponents } from "@/features";
 import { Buttons, EmptyComponent } from "@/Utils";
@@ -700,6 +701,11 @@ const Inventory = () => {
 								</div>
 							</div>
 						</>
+					)}
+					{biller?.data?.some(it => it?.billerId === "gsubz") && (
+						<div className="col-12 col-md-4 p-3">
+							<GsubzBalance className="h-100" />
+						</div>
 					)}
 					{["Durable Telecommunications"]?.includes(
 						process.env.REACT_APP_NAME

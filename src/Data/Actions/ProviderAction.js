@@ -128,6 +128,7 @@ import {
 	GET_BILLER_CHRISUB,
 	GET_FIREDATA,
 	GET_BILLER_FIREDATA,
+	GET_BILLER_GSUBZ,
 	GET_MERCYFOUND,
 	GET_BILLER_MERCYFOUND,
 	GET_EDIVATELECOMM,
@@ -591,6 +592,8 @@ export const getBillerData = data => async dispatch => {
 					? GET_BILLER_CHRISUB
 					: data === "firedata"
 					? GET_BILLER_FIREDATA
+					: data === "gsubz"
+					? GET_BILLER_GSUBZ
 					: data === "frankeyconnect"
 					? GET_BILLER_FRANKEYCONNECT
 					: data === "legitdataway"
