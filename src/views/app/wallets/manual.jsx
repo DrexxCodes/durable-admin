@@ -4,9 +4,9 @@ import { Buttons } from "@/Utils";
 import { GlobalState } from "@/Data/Context";
 import LoadMore, { BottomTab } from "@/features/LoadMore";
 import { WalletHistoryList } from "@/views/app/users/wallet/[id]";
-import { ModalComponents } from "@/features";
+import MakeWallet from "@/features/ManualFunding/FundingPanel";
+import WalletForm from "@/features/ManualFunding/WalletForm";
 import { useNavigate } from "@/lib/router";
-import { TransactionPinBox } from "@/features/Products/AutoBuy";
 
 const Bonus = () => {
 	let [isWallet, setIsWallet] = useState(false),
@@ -14,7 +14,7 @@ const Bonus = () => {
 			setIsWallet(!isWallet);
 		};
 
-	let { setStateName } = useContext(GlobalState),
+	let { setStateName, getManualBonusHistory } = useContext(GlobalState),
 		navigate = useNavigate(),
 		{ auth, permission } = useContext(GlobalState);
 
@@ -51,7 +51,11 @@ const Bonus = () => {
 					<ManualHistory />
 				</Container>
 			</div>
-			<MakeWallet isOpen={isWallet} back={toggleWallet} />
+			<MakeWallet
+				isOpen={isWallet}
+				back={toggleWallet}
+				onSuccess={() => getManualBonusHistory("manual-funding")}
+			/>
 		</>
 	);
 };
@@ -99,124 +103,9 @@ const ManualHistory = () => {
 	);
 };
 
-export const MakeWallet = ({ isOpen, back, user, debit = false, amount }) => {
-	let { manageWallet, wallet, manualDirectDebit, nairaSign, numberWithCommas } =
-		useContext(GlobalState);
+// kept here so existing imports keep working
+export { MakeWallet, WalletForm };
 
-	let init = {
-			type: "wallet",
-			user: user ? user : "",
-			amount: "",
-			pin: "",
-		},
-		[state, setState] = useState(init),
-		[loading, setLoading] = useState(false),
-		[submit, setSubmit] = useState(false),
-		textChange =
-			name =>
-			({ target: { value } }) => {
-				setState({ ...state, [name]: value });
-			},
-		handleSubmit = async e => {
-			e?.preventDefault();
-			setLoading(true);
-			if (debit) {
-				await manualDirectDebit(state);
-			} else await manageWallet("wallet", state, "add");
-			setLoading(false);
-			setSubmit(true);
-		},
-		[active, setActive] = useState(0);
-
-	useEffect(() => {
-		if (state?.pin && state?.pin?.length === 4) handleSubmit();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [state?.pin]);
-
-	useEffect(() => {
-		if (user) {
-			setState({ ...state, user });
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [user]);
-
-	useEffect(() => {
-		if (wallet?.isAdded && submit) {
-			back();
-			setSubmit(false);
-			setState(init);
-			setActive(0);
-		}
-		if (wallet?.isManualDebit && submit) {
-			back();
-			setSubmit(false);
-			setState(init);
-			setActive(0);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [wallet?.isAdded, submit, wallet?.isManualDebit]);
-
-	return (
-		<>
-			<ModalComponents
-				isOpen={isOpen}
-				back={back}
-				title={debit ? "debit user wallet" : "top up Wallet"}>
-				{active === 1 ? (
-					<>
-						<TransactionPinBox
-							state={state}
-							setState={setState}
-							handleSubmit={handleSubmit}
-							loading={loading}
-							title={debit ? "debit user" : "top up"}
-						/>
-					</>
-				) : (
-					<form
-						onSubmit={
-							wallet?.balance?.wallet_pin
-								? e => {
-										e?.preventDefault();
-										setActive(1);
-								  }
-								: handleSubmit
-						}>
-						{amount ? (
-							<>
-								<h4 className="Lexend fw-600 fontReduceBig">
-									Current Wallet Balance: {nairaSign}{" "}
-									{numberWithCommas(Number(amount?.available).toFixed(2))}
-								</h4>
-							</>
-						) : null}
-						<WalletForm
-							state={state}
-							textChange={textChange}
-							user={user}
-							setState={setState}
-						/>
-						<Buttons
-							title={debit ? "debit user" : "top up"}
-							css="btn-primary1 text-capitalize py-3 w-50 my-4 mx-auto"
-							width={"w-50"}
-							style={{ borderRadius: "30px" }}
-							loading={loading}
-							onClick={
-								wallet?.balance?.wallet_pin
-									? e => {
-											e?.preventDefault();
-											setActive(1);
-									  }
-									: handleSubmit
-							}
-						/>
-					</form>
-				)}
-			</ModalComponents>
-		</>
-	);
-};
 // const MakeBundle = ({ isOpen, back }) => {
 // 	return (
 // 		<>
@@ -301,76 +190,3 @@ export const MakeWallet = ({ isOpen, back, user, debit = false, amount }) => {
 // 		</>
 // 	);
 // };
-
-export const WalletForm = ({ state, textChange, user }) => {
-	return (
-		<form className="row mx-0">
-			{!user && (
-				<>
-					<div className="form mb-3">
-						<label htmlFor="type">Type</label>
-						<select
-							value={state?.type}
-							onChange={textChange("type")}
-							className="form-control rounded10 py-3 form-select">
-							<option value="">Choose type</option>
-							<option value="wallet">Wallet ID</option>
-							<option value="email">User Email</option>
-							<option value="telephone">User Number</option>
-						</select>
-					</div>
-					<div className="form mb-3">
-						<label htmlFor="id">
-							{state?.type === "email"
-								? "Email"
-								: state?.type === "telephone"
-								? "Telephone"
-								: "ID"}
-						</label>
-						<input
-							type={
-								state?.type === "email"
-									? "email"
-									: state?.type === "telephone"
-									? "tel"
-									: "text"
-							}
-							value={state?.user}
-							onChange={textChange("user")}
-							className="form-control rounded10 py-3"
-							placeholder={
-								state?.type === "email"
-									? "example@mail.com"
-									: state?.type === "telephone"
-									? "0800 0000 000"
-									: "1234567890"
-							}
-						/>
-					</div>
-				</>
-			)}
-			<div className="form mb-3">
-				<label htmlFor="wallet">Amount</label>
-				<input
-					type="number"
-					value={state?.amount}
-					onChange={textChange("amount")}
-					className="form-control rounded10 py-3"
-					placeholder="2000"
-					min={0}
-				/>
-			</div>
-			<div className="form mb-3">
-				<label htmlFor="wallet">Remark</label>
-				<input
-					type="text"
-					value={state?.remark}
-					onChange={textChange("remark")}
-					className="form-control rounded10 py-3"
-					placeholder="Optional"
-					min={0}
-				/>
-			</div>
-		</form>
-	);
-};

@@ -1,5 +1,19 @@
 # Changelog
 
+## Manual top up / debit: sheet, drawer and confirmation
+
+- The modal is now a bottom sheet (mobile) or right-hand drawer (large screens). This also applies to credit and debit from Users and Manage wallet.
+- New confirmation step showing the formatted amount and recipient. It must be ticked before anything is sent, then the PIN step follows.
+- The amount field shows commas while typing (also in Transfer).
+- The manual history reloads after a successful top up; the panel cannot be closed while sending.
+- New `features/ManualFunding/`.
+
+## Wallet top up / debit / transfer form
+
+- Fixed the `<form> cannot contain a nested <form>` and hydration errors: `WalletForm` now renders a `div`; the modal that uses it owns the `form`.
+- The Top up / Debit button is now a submit button, so Enter works and there is one submit path.
+- Fixed the uncontrolled-input warning on the Remark field (`views/app/wallets/manual.jsx`).
+
 ## GSUBZ (admin)
 
 - Biller Control: GSUBZ setup hint, webhook URL to copy and wallet balance. Inventory shows the balance when a `gsubz` biller exists.

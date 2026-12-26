@@ -48,11 +48,12 @@ export default function ResponsivePanel({
     if (!drag.current.on) return;
     drag.current.on = false;
     const el = panelRef.current;
-    if (drag.current.dy > 110) return onClose?.();
+    // snap back first: onClose may refuse (for example while a payment is sending)
     if (el) {
       el.style.transition = "transform 0.18s ease";
       el.style.transform = "";
     }
+    if (drag.current.dy > 110) onClose?.();
   };
 
   return (
