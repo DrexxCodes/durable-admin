@@ -1,5 +1,9 @@
 # Changelog
 
+## SalmonSub data biller
+
+- SalmonSub plans can be picked when adding or editing a data plan (`views/app/controls/data`, provider action, reducer). Deploy the backend first.
+
 ## Manual top up / debit: sheet, drawer and confirmation
 
 - The modal is now a bottom sheet (mobile) or right-hand drawer (large screens). This also applies to credit and debit from Users and Manage wallet.

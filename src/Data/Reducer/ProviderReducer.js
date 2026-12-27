@@ -104,6 +104,7 @@ import {
 	GET_FIREDATA,
 	GET_BILLER_FIREDATA,
 	GET_BILLER_GSUBZ,
+	GET_BILLER_SALMONSUB,
 	GET_MERCYFOUND,
 	GET_BILLER_MERCYFOUND,
 	GET_EDIVATELECOMM,
@@ -818,6 +819,7 @@ const initialState4 = {
 	chrisub: null,
 	firedata: null,
 	gsubz: null,
+	salmonsub: null,
 	frankeyconnect: null,
 	legitdataway: null,
 	salompay: null,
@@ -981,6 +983,12 @@ export const BillerReducer = (state = initialState4, action) => {
 				...state,
 				isLoading: false,
 				firedata: data || null,
+			};
+		case GET_BILLER_SALMONSUB:
+			return {
+				...state,
+				isLoading: false,
+				salmonsub: data || null,
 			};
 		case GET_BILLER_GSUBZ:
 			return {
