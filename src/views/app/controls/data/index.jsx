@@ -292,6 +292,9 @@ const Data = () => {
 	return (
 		<div className="bg-white aboutScreen">
 			<Container className="py-5">
+				<button type="button" className="btn btn-outline-primary mb-3" onClick={() => navigate("/controls/plan-groups")}>
+					Product codes (API)
+				</button>
 				<h4 className="Lexend">All data plans</h4>{" "}
 				<div className="btn-group">
 					<Buttons

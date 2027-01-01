@@ -25,6 +25,7 @@ export const appRoutes = {
   "controls/broadcasts": load(() => import("@/views/app/controls/broadcasts")),
   "controls/cables": load(() => import("@/views/app/controls/cables")),
   "controls/category": load(() => import("@/views/app/controls/category")),
+  "controls/plan-groups": load(() => import("@/views/app/controls/plan-groups")),
   "controls/data": load(() => import("@/views/app/controls/data/index")),
   "controls/data/[id]": load(() => import("@/views/app/controls/data/[id]")),
   "controls/education": load(() => import("@/views/app/controls/education")),

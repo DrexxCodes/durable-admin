@@ -1,5 +1,10 @@
 # Changelog
 
+## Product codes
+
+### feat
+- `controls/plan-groups` page: create, order, edit and delete product codes; linked from Data controls.
+
 ## SalmonSub data biller
 
 - SalmonSub plans can be picked when adding or editing a data plan (`views/app/controls/data`, provider action, reducer). Deploy the backend first.
